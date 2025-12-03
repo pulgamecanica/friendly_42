@@ -3,6 +3,8 @@ class DocumentPolicy < ApplicationPolicy
     def resolve
       if user&.is_admin?
         scope.all
+      elsif user
+        scope.where(published: true).or(scope.where(user_id: user.id))
       else
         scope.published
       end

@@ -37,6 +37,13 @@ class Document < ApplicationRecord
   # Scopes
   scope :published, -> { where(published: true) }
   scope :unpublished, -> { where(published: false) }
+  scope :published_or_owned_by, ->(user) {
+    if user
+      published.or(where(user_id: user.id))
+    else
+      published
+    end
+  }
 
   # Maximum children per directory (as per spec: up to 42 children)
   MAX_CHILDREN = 42

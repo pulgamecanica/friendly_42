@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "required": ["language"],
+  "title": "RunnableCodeBlock Data Schema",
+  "description": "Metadata for RunnableCodeBlock. Actual code files are stored via Active Storage in the associated DirectoryBlock.",
+  "properties": {
+    "language": {
+      "type": "string",
+      "description": "Programming language for WASM execution (e.g., 'python', 'javascript', 'ruby')"
+    },
+    "wasm_module": {
+      "type": "string",
+      "description": "WASM module identifier (e.g., 'pyodide' for Python)"
+    },
+    "entry_point": {
+      "type": "string",
+      "description": "Entry point filename (e.g., 'main.py')"
+    },
+    "execution_status": {
+      "type": "string",
+      "enum": ["ready", "running", "completed", "error"],
+      "description": "Current execution status"
+    },
+    "execution_timeout": {
+      "type": "integer",
+      "description": "Maximum execution time in milliseconds",
+      "minimum": 1000,
+      "maximum": 60000
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of required dependencies/packages"
+    }
+  },
+  "additionalProperties": true
+}

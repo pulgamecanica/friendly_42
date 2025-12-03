@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "title": "MLX42BlockCode Data Schema",
+  "description": "Metadata for MLX42BlockCode. Actual C source files and compiled WASM are stored via Active Storage in the associated DirectoryBlock.",
+  "properties": {
+    "compilation_status": {
+      "type": "string",
+      "enum": ["pending", "compiling", "compiled", "failed"],
+      "description": "Current compilation status",
+      "default": "pending"
+    },
+    "compilation_errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Compilation error messages"
+    },
+    "compiler_version": {
+      "type": "string",
+      "description": "Emscripten compiler version used"
+    },
+    "optimization_level": {
+      "type": "string",
+      "enum": ["O0", "O1", "O2", "O3", "Os"],
+      "description": "Compilation optimization level",
+      "default": "O2"
+    },
+    "mlx42_version": {
+      "type": "string",
+      "description": "MLX42 library version"
+    },
+    "wasm_size": {
+      "type": "integer",
+      "description": "Compiled WASM file size in bytes"
+    },
+    "compilation_time": {
+      "type": "number",
+      "description": "Compilation time in seconds"
+    },
+    "canvas_config": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "description": "Canvas width in pixels"
+        },
+        "height": {
+          "type": "integer",
+          "description": "Canvas height in pixels"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

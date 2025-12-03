@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "title": "DirectoryBlock Data Schema",
+  "description": "Metadata for DirectoryBlock. Hierarchy is managed by Ancestry gem - this only stores behavioral metadata.",
+  "properties": {
+    "description": {
+      "type": "string",
+      "description": "Optional description of the directory's purpose"
+    },
+    "max_files": {
+      "type": "integer",
+      "description": "Maximum number of files allowed in this directory",
+      "minimum": 1
+    },
+    "allowed_mime_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of allowed MIME types for files in this directory (e.g., ['image/jpeg', 'image/png'])"
+    },
+    "auto_organize": {
+      "type": "boolean",
+      "description": "Whether files should be automatically organized by date/type"
+    }
+  },
+  "additionalProperties": true
+}

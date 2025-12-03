@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "title": "MarkdownBlock Data Schema",
+  "description": "Metadata for MarkdownBlock. Actual markdown content is stored via Active Storage in the associated FileBlock.",
+  "properties": {
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Programming languages used in code snippets within the markdown"
+    },
+    "line_count": {
+      "type": "integer",
+      "description": "Number of lines in the markdown file"
+    },
+    "render_options": {
+      "type": "object",
+      "properties": {
+        "enable_toc": {
+          "type": "boolean",
+          "description": "Enable table of contents"
+        },
+        "syntax_highlighting": {
+          "type": "boolean",
+          "description": "Enable syntax highlighting for code blocks"
+        },
+        "theme": {
+          "type": "string",
+          "description": "Syntax highlighting theme"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
